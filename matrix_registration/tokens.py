@@ -1,5 +1,5 @@
 # Standard library imports...
-from datetime import datetime
+from datetime import datetime, timedelta
 import logging
 import random
 
@@ -113,6 +113,22 @@ class Token(db.Model):
             self.disabled = True
             return True
         return False
+
+    def convert(value):
+        v = value.lower()
+        if v == "never":
+            return None
+        elif v == "day":
+            return datetime.now() + timedelta(days=1)
+        elif v == "week":
+            return datetime.now() + timedelta(weeks=1)
+        elif v == "month":
+            return datetime.now() + timedelta(days=30)
+
+        try:
+            return datetime.strptime(value, "%Y-%m-%d")
+        except ValueError:
+            return None
 
 
 class Tokens:
